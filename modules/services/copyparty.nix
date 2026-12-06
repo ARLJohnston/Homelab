@@ -28,7 +28,7 @@ in {
       wantedBy = ["multi-user.target"];
       after = ["network.target"];
       serviceConfig = {
-        ExecStart = "${pkgs.copyparty}/bin/copyparty --port ${toString cfg.port} --chdir ${cfg.chdir}";
+        ExecStart = "${pkgs.copyparty}/bin/copyparty -p ${toString cfg.port} --chdir ${cfg.chdir}";
         Restart = "on-failure";
       };
     };
