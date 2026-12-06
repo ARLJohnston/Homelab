@@ -86,14 +86,4 @@
     "net.ipv6.conf.all.disable_ipv6" = 1;
     "net.ipv6.conf.default.disable_ipv6" = 1;
   };
-
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [
-      3000 # Grafana
-      9090 # Prometheus
-      11434 # Ollama
-      3001 # Anythingllm
-    ];
-  };
 }
