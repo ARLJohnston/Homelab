@@ -19,6 +19,7 @@
           }
           ./virtualisation.nix
           ./system.nix
+          ./modules
           inputs.comin.nixosModules.comin
           ({...}: {
             services.comin = {
