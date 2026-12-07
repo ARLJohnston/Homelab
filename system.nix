@@ -32,6 +32,11 @@
     chdir = "/home/alistair";
   };
 
+  local.exatorrent = {
+    enable = true;
+    exadir = "/home/alistair/exadir";
+  };
+
   users = {
     users.root.openssh.authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDvI8WT1wVlTtqheO4pS0zOInO9Da4V3BGeTOlTviCJx"];
     users.root.initialHashedPassword = "";
