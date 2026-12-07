@@ -10,10 +10,10 @@ in {
     local.exatorrent = {
       enable = lib.mkEnableOption "enables exatorrent";
 
-      addr = lib.mkOption {
-        type = lib.types.str;
-        default = ":5000";
-        description = "Addr for Exatorrent.";
+      port = lib.mkOption {
+        type = lib.types.port;
+        default = 5000;
+        description = "Port for Exatorrent.";
       };
       exadir = lib.mkOption {
         type = lib.types.str;
@@ -28,7 +28,7 @@ in {
       wantedBy = ["multi-user.target"];
       after = ["network.target"];
       serviceConfig = {
-        ExecStart = "${pkgs.exatorrent}/bin/exatorrent -addr ${cfg.addr} --dir ${cfg.exadir}";
+        ExecStart = "${pkgs.exatorrent}/bin/exatorrent -addr 127.0.0.1:${toString cfg.port} --dir ${cfg.exadir}";
         Restart = "on-failure";
       };
     };
@@ -40,7 +40,7 @@ in {
         entryPoints = ["web"];
         service = "exatorrent";
       };
-      services.exatorrent.loadBalancer.servers = [{url = "${cfg.addr}";}];
+      services.exatorrent.loadBalancer.servers = [{url = "http://127.0.0.1:${toString cfg.port}";}];
     };
   };
 }

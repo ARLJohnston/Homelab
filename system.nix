@@ -34,6 +34,7 @@
 
   local.exatorrent = {
     enable = true;
+    port = 5000;
     exadir = "/home/alistair/exadir";
   };
 
