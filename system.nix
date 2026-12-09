@@ -8,11 +8,6 @@
   imports = [
     ./hardware-configuration.nix
     inputs.sops-nix.nixosModules.sops
-    inputs.proxmox-nixos.nixosModules.proxmox-ve
-  ];
-
-  nixpkgs.overlays = [
-    inputs.proxmox-nixos.overlays."x86_64-linux"
   ];
 
   sops.defaultSopsFile = ./secrets/secrets.yaml;
@@ -27,15 +22,21 @@
     };
   };
 
-  local.copyparty = {
-    enable = true;
-    chdir = "/home/alistair";
-  };
+  local = {
+    copyparty = {
+      enable = true;
+      chdir = "/home/alistair";
+    };
 
-  local.exatorrent = {
-    enable = true;
-    port = 5000;
-    exadir = "/home/alistair/exadir";
+    exatorrent = {
+      enable = true;
+      port = 5000;
+      exadir = "/home/alistair/exadir";
+    };
+
+    k0s = {
+      enable = true;
+    };
   };
 
   users = {
@@ -56,11 +57,10 @@
     ];
     trusted-users = ["root" "@wheel"];
 
-    extra-substituters = ["https://cache.nixos.org/" "https://nix-community.cachix.org/" "https://cache.saumon.network/proxmox-nixos"];
+    extra-substituters = ["https://cache.nixos.org/" "https://nix-community.cachix.org/"];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "proxmox-nixos:D9RYSWpQQC/msZUWphOY2I5RLH5Dd6yQcaHIuug7dWM="
     ];
   };
 
@@ -78,20 +78,6 @@
     k3s_cluster_secret = {};
     "grafana/admin_password" = {};
     "grafana/secret_key" = {};
-  };
-
-  services.k3s = {
-    enable = false;
-    role = "server";
-    clusterInit = true;
-
-    tokenFile = config.sops.secrets.k3s_cluster_secret.path;
-
-    extraFlags = [
-      "--node-ip=192.168.8.141"
-      "--advertise-address=192.168.8.141"
-      "--disable=traefik"
-    ];
   };
 
   services.grafana = {
@@ -112,6 +98,10 @@
     staticConfigOptions = {
       entryPoints.web.address = ":80";
       api.dashboard = true;
+      plugins.sablier = {
+        modulename = "github.com/sablierapp/sablier";
+        version = "v1.10.1";
+      };
     };
 
     dynamicConfigOptions.http = {

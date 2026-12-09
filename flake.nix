@@ -6,7 +6,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix.url = "github:Mic92/sops-nix";
-    proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
+    k0s-nix = {
+      url = "github:nix-community/k0s-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = {nixpkgs, ...} @ inputs: {
     nixosConfigurations = {
@@ -20,6 +23,10 @@
           ./virtualisation.nix
           ./system.nix
           ./modules
+          inputs.k0s-nix.nixosModules.default
+          {
+            nixpkgs.overlays = [inputs.k0s-nix.overlays.default];
+          }
           inputs.comin.nixosModules.comin
           ({...}: {
             services.comin = {
