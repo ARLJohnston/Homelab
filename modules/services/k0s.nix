@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   config,
   ...
@@ -36,6 +37,8 @@ in {
         port = cfg.port;
       };
     };
+
+    environment.systemPackages = with pkgs; [k0s];
 
     services.traefik.dynamicConfigOptions.tcp = {
       routers.kubeapi = {
