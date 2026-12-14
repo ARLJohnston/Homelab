@@ -43,6 +43,44 @@ in {
 
           trusted_proxies = ["127.0.0.1" "::1"];
         };
+        automation = [
+          {
+            id = "lighty_morning";
+            alias = "Lighty Morning";
+            description = "";
+
+            triggers = [
+              {
+                trigger = "time";
+                at = "08:45:00";
+                weekday = [
+                  "mon"
+                  "tue"
+                  "wed"
+                  "thu"
+                  "fri"
+                ];
+              }
+            ];
+
+            conditions = [];
+
+            actions = [
+              {
+                action = "light.turn_on";
+
+                target.area_id = "bedroom";
+
+                data = {
+                  rgb_color = [198 70 0];
+                  brightness_pct = 40;
+                };
+              }
+            ];
+
+            mode = "single";
+          }
+        ];
       };
     };
 
