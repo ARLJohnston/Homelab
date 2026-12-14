@@ -1,11 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
-  imports = [
-    ./services/copyparty.nix
-    ./services/exatorrent.nix
-    ./services/k0s.nix
-  ];
+{ ... }: {
+  imports = map (file: ./services + "/${file}")
+    (builtins.attrNames (builtins.readDir ./services));
 }
