@@ -41,8 +41,6 @@ in {
           server_port = cfg.port;
           use_x_forwarded_for = true;
 
-          # Traefik is assumed to run on this same machine.
-          # Add its actual source IP here if it connects from elsewhere.
           trusted_proxies = ["127.0.0.1" "::1"];
         };
       };

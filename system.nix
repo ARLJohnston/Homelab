@@ -37,6 +37,10 @@
     k0s = {
       enable = true;
     };
+
+    home-assistant = {
+      enable = true;
+    };
   };
 
   users = {
