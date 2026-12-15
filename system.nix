@@ -133,10 +133,11 @@
         service = "api@internal";
       };
 
-      routers.homepage= {
-        rule = "Host(`grafana.home`)";
+      routers.homepage = {
+        rule = "PathPrefix(`/`)";
         entryPoints = ["web"];
-        service = "grafana";
+        service = "homepage";
+        priority = 1;
       };
       services.homepage.loadBalancer.servers = [
         {url = "http://127.0.0.1:8082";}
