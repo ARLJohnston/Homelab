@@ -20,6 +20,12 @@ in {
         default = "/";
         description = "Dir Copyparty starts in.";
       };
+
+      host = lib.mkOption {
+        type = lib.types.str;
+        default = "files.home";
+        description = "host matched by Traefik";
+      };
     };
   };
   config = lib.mkIf config.local.copyparty.enable {
@@ -36,11 +42,27 @@ in {
 
     services.traefik.dynamicConfigOptions.http = {
       routers.copyparty = {
-        rule = "Host(`files.home`)";
+        rule = "Host(`${cfg.host}`)";
         entryPoints = ["web"];
         service = "copyparty";
       };
       services.copyparty.loadBalancer.servers = [{url = "http://127.0.0.1:${toString cfg.port}";}];
+    };
+
+    services.homepage-dashboard = {
+      services = [
+        {
+          "Services" = [
+            {
+              "copyparty" = {
+                description = "file server";
+                href = "http://${cfg.host}";
+                icon = "copyparty.png";
+              };
+            }
+          ];
+        }
+      ];
     };
   };
 }

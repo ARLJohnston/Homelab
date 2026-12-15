@@ -20,6 +20,11 @@ in {
         default = "/exadir/";
         description = "exatorrent Directory";
       };
+      host = lib.mkOption {
+        type = lib.types.str;
+        default = "torrent.home";
+        description = "host matched by Traefik";
+      };
     };
   };
   config = lib.mkIf config.local.exatorrent.enable {
@@ -36,11 +41,27 @@ in {
 
     services.traefik.dynamicConfigOptions.http = {
       routers.exatorrent = {
-        rule = "Host(`torrent.home`)";
+        rule = "Host(`${cfg.host}`)";
         entryPoints = ["web"];
         service = "exatorrent";
       };
       services.exatorrent.loadBalancer.servers = [{url = "http://127.0.0.1:${toString cfg.port}";}];
+    };
+
+    services.homepage-dashboard = {
+      services = [
+        {
+          "Services" = [
+            {
+              "Torrent" = {
+                description = "torrenter";
+                href = "http://${cfg.host}";
+                icon = "deluge.png";
+              };
+            }
+          ];
+        }
+      ];
     };
   };
 }

@@ -13,6 +13,12 @@ in {
       default = 8123;
       description = "Home Assistant port.";
     };
+
+    host = lib.mkOption {
+      type = lib.types.str;
+      default = "assistant.home";
+      description = "host matched by Traefik";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -87,7 +93,7 @@ in {
     services.traefik.dynamicConfigOptions.http = {
       routers.homeassistant = {
         entryPoints = ["web"];
-        rule = "Host(`assistant.home`)";
+        rule = "Host(`${cfg.host}`)";
         service = "homeassistant";
       };
 
@@ -103,7 +109,7 @@ in {
             {
               "home-assistant" = {
                 description = "Home Automation";
-                href = "http://assistant.home";
+                href = "http://${cfg.host}";
                 icon = "home-assistant.png";
               };
             }
