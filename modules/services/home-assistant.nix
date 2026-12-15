@@ -104,6 +104,7 @@ in {
               "home-assistant" = {
                 description = "Home Automation";
                 href = "http://assistant.home";
+                icon = "home-assistant.png";
               };
             }
           ];
