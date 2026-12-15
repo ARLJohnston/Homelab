@@ -149,6 +149,20 @@
     enable = true;
     listenPort = 8082;
     allowedHosts = "*";
+
+    services = [
+      {
+        "Docker" = [
+          {
+            "yamtrack" = {
+              description = "Media Tracher";
+              href = "http://media.home";
+              icon = "yamtrack.png";
+            };
+          }
+        ];
+      }
+    ];
   };
 
   networking.firewall.allowedTCPPorts = [80];

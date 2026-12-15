@@ -49,20 +49,14 @@ in {
       services.copyparty.loadBalancer.servers = [{url = "http://127.0.0.1:${toString cfg.port}";}];
     };
 
-    services.homepage-dashboard = {
-      services = [
-        {
-          "Services" = [
-            {
-              "copyparty" = {
-                description = "file server";
-                href = "http://${cfg.host}";
-                icon = "copyparty.png";
-              };
-            }
-          ];
-        }
-      ];
-    };
+    local.homepage.serviceGroups.Services = [
+      {
+        copyparty = {
+          description = "File server";
+          href = "http://${cfg.host}";
+          icon = "copyparty.png";
+        };
+      }
+    ];
   };
 }

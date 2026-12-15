@@ -48,20 +48,14 @@ in {
       services.exatorrent.loadBalancer.servers = [{url = "http://127.0.0.1:${toString cfg.port}";}];
     };
 
-    services.homepage-dashboard = {
-      services = [
-        {
-          "Services" = [
-            {
-              "Torrent" = {
-                description = "torrenter";
-                href = "http://${cfg.host}";
-                icon = "deluge.png";
-              };
-            }
-          ];
-        }
-      ];
-    };
+    local.homepage.serviceGroups.Services = [
+      {
+        copyparty = {
+          description = "File server";
+          href = "http://files.home";
+          icon = "copyparty.png";
+        };
+      }
+    ];
   };
 }
