@@ -50,10 +50,10 @@ in {
 
     local.homepage.serviceGroups.Services = [
       {
-        copyparty = {
-          description = "File server";
-          href = "http://files.home";
-          icon = "copyparty.png";
+        exatorrent = {
+          description = "Torrent server";
+          href = "http://${cfg.host}";
+          icon = "deluge.png";
         };
       }
     ];
