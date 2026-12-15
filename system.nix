@@ -148,6 +148,7 @@
   services.homepage-dashboard = {
     enable = true;
     listenPort = 8082;
+    allowedHosts = "*";
   };
 
   networking.firewall.allowedTCPPorts = [80];
