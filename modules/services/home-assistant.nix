@@ -95,5 +95,20 @@ in {
         {url = "http://127.0.0.1:${toString cfg.port}";}
       ];
     };
+
+    services.homepage-dashboard = {
+      services = [
+        {
+          "Automation" = [
+            {
+              "home-assistant" = {
+                description = "Home Automation";
+                href = "http://assistant.home";
+              };
+            }
+          ];
+        }
+      ];
+    };
   };
 }

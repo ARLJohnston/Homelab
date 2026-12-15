@@ -132,7 +132,21 @@
         entryPoints = ["web"];
         service = "api@internal";
       };
+
+      routers.homepage= {
+        rule = "Host(`grafana.home`)";
+        entryPoints = ["web"];
+        service = "grafana";
+      };
+      services.homepage.loadBalancer.servers = [
+        {url = "http://127.0.0.1:8082";}
+      ];
     };
+  };
+
+  services.homepage-dashboard = {
+    enable = true;
+    listenPort = 8082;
   };
 
   networking.firewall.allowedTCPPorts = [80];
